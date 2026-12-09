@@ -3,6 +3,10 @@
 // Writes one line (under 140 characters) to /output/entry.txt.
 import { mkdirSync, writeFileSync } from "node:fs";
 
+// The competition's entry gate: 1–140 characters of non-blank UTF-8
+// text. Declared once here so the limit lives in exactly one place.
+const MAX_ENTRY_CHARS = 140;
+
 const line =
   "Our Wi-Fi password is taped under the router — guarded for years by a dead spider, the only security this house has ever trusted.";
 
@@ -15,8 +19,14 @@ const line =
  * characters of non-blank UTF-8 text (the scorer's hard gate).
  */
 function validateEntryLine(line: string): void {
-  if (line.length < 1 || line.length > 140 || line.trim().length === 0) {
-    throw new Error(`entry line must be 1–140 characters, got ${line.length}`);
+  if (
+    line.length < 1 ||
+    line.length > MAX_ENTRY_CHARS ||
+    line.trim().length === 0
+  ) {
+    throw new Error(
+      `entry line must be 1–${MAX_ENTRY_CHARS} characters, got ${line.length}`,
+    );
   }
 }
 
